@@ -21,6 +21,45 @@ namespace APIMateriales2026Rista.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("APIMateriales2026Rista.Models.DetalleOrdenProduccion", b =>
+                {
+                    b.Property<int>("DetalleOrdenProduccionID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DetalleOrdenProduccionID"));
+
+                    b.Property<decimal>("CantidadNecesaria")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("CantidadPorUnidad")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("DescripcionMaterial")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MaterialID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrdenProduccionID")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("DetalleOrdenProduccionID");
+
+                    b.HasIndex("MaterialID");
+
+                    b.HasIndex("OrdenProduccionID");
+
+                    b.ToTable("DetallesOrdenProduccion");
+                });
+
             modelBuilder.Entity("APIMateriales2026Rista.Models.Material", b =>
                 {
                     b.Property<int>("MaterialID")
@@ -75,6 +114,44 @@ namespace APIMateriales2026Rista.Migrations
                     b.HasIndex("ProductoID");
 
                     b.ToTable("MaterialProductos");
+                });
+
+            modelBuilder.Entity("APIMateriales2026Rista.Models.OrdenProduccion", b =>
+                {
+                    b.Property<int>("OrdenProduccionID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrdenProduccionID"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("CostoTotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaFabricacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NumeroOrden")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ProductoID")
+                        .HasColumnType("int");
+
+                    b.HasKey("OrdenProduccionID");
+
+                    b.HasIndex("ProductoID");
+
+                    b.ToTable("OrdenesProduccion");
                 });
 
             modelBuilder.Entity("APIMateriales2026Rista.Models.Producto", b =>
@@ -322,6 +399,25 @@ namespace APIMateriales2026Rista.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("APIMateriales2026Rista.Models.DetalleOrdenProduccion", b =>
+                {
+                    b.HasOne("APIMateriales2026Rista.Models.Material", "Material")
+                        .WithMany()
+                        .HasForeignKey("MaterialID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("APIMateriales2026Rista.Models.OrdenProduccion", "OrdenProduccion")
+                        .WithMany("Detalles")
+                        .HasForeignKey("OrdenProduccionID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Material");
+
+                    b.Navigation("OrdenProduccion");
+                });
+
             modelBuilder.Entity("APIMateriales2026Rista.Models.Material", b =>
                 {
                     b.HasOne("APIMateriales2026Rista.Models.Rubro", null)
@@ -340,10 +436,21 @@ namespace APIMateriales2026Rista.Migrations
                     b.HasOne("APIMateriales2026Rista.Models.Producto", "Producto")
                         .WithMany("MaterialProductos")
                         .HasForeignKey("ProductoID")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Material");
+
+                    b.Navigation("Producto");
+                });
+
+            modelBuilder.Entity("APIMateriales2026Rista.Models.OrdenProduccion", b =>
+                {
+                    b.HasOne("APIMateriales2026Rista.Models.Producto", "Producto")
+                        .WithMany()
+                        .HasForeignKey("ProductoID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
 
                     b.Navigation("Producto");
                 });
@@ -402,6 +509,11 @@ namespace APIMateriales2026Rista.Migrations
             modelBuilder.Entity("APIMateriales2026Rista.Models.Material", b =>
                 {
                     b.Navigation("MaterialProductos");
+                });
+
+            modelBuilder.Entity("APIMateriales2026Rista.Models.OrdenProduccion", b =>
+                {
+                    b.Navigation("Detalles");
                 });
 
             modelBuilder.Entity("APIMateriales2026Rista.Models.Producto", b =>

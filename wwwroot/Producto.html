@@ -38,7 +38,8 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="./TotalProducto.html">Total producto</a>
+                        <a class="nav-link active" aria-current="page" href="./ConsultaComposicion.html">Consulta
+                            Composicion</a>
                     </li>
 
                 </ul>
@@ -99,16 +100,16 @@
                         <select id="MaterialID" class="form-select"></select>
                     </div>
 
-                    <div class= "col-md-3">
+                    <div class="col-md-3">
                         <label class="form-label">Cantidad</label>
                         <input type="number" id="CantidadMaterial" class="form-control" step="0.01" min="0.01">
                     </div>
 
                     <div class="col-md-3">
-                    <button class="btn btn-primary" onclick="AgregarMaterial()">
-                        Agregar
-                    </button>
-                </div>
+                        <button class="btn btn-primary" onclick="AgregarMaterial()">
+                            Agregar
+                        </button>
+                    </div>
 
                     <hr>
 
@@ -163,10 +164,6 @@
                     <input type="text" id="DescripcionProducto" class="form-control" style="text-transform: uppercase">
 
 
-                    <!-- <label for="PrecioCosto" class="form-label">Precio costo</label>
-                    <input type="number" id="PrecioCosto" class="form-control" style="text-transform: uppercase"> -->
-
-
                     <p id="error" hidden style="color: red;"></p>
                 </div>
                 <div class="modal-footer">
@@ -191,8 +188,6 @@
 
                 <div class="modal-body">
                     <div class="row">
-                        <!-- <input type="number" id="IdProducto" class="form-control" readonly hidden> -->
-
 
                         <label for="Producto">PRODUCTO (ID)</label>
                         <input type="number" id="IdProducto" disabled>

@@ -93,9 +93,6 @@ namespace APIMateriales2026Rista.Controllers
                 return NotFound();
             }
 
-
-
-
             _context.Rubros.Remove(rubro);
             await _context.SaveChangesAsync();
 

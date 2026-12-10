@@ -36,40 +36,38 @@ namespace APIMateriales2026Rista.Controllers
         }
 
         // POST
-        [HttpPost]
-        public async Task<ActionResult> Post(MaterialProducto dto)
-        {
-            var material = await _context.Materiales
-                .FindAsync(dto.MaterialID);
+      [HttpPost]
+public async Task<ActionResult> Post(MaterialProducto dto)
+{
+    if (dto.Cantidad <= 0)
+        return BadRequest("La cantidad debe ser mayor que cero.");
 
-            if (material == null)
-                return BadRequest("Material inexistente.");
+    var material = await _context.Materiales
+        .FindAsync(dto.MaterialID);
 
-            var producto = await _context.Productos
-                .FindAsync(dto.ProductoID);
+    if (material == null)
+        return BadRequest("Material inexistente.");
 
-            if (producto == null)
-                return BadRequest("Producto inexistente.");
+    var producto = await _context.Productos
+        .FindAsync(dto.ProductoID);
 
-            if (dto.Cantidad <= 0)
-                return BadRequest("La cantidad debe ser mayor que cero.");
+    if (producto == null)
+        return BadRequest("Producto inexistente.");
 
-            // Obtener costo del material
-            dto.PrecioCostoUnitario = material.PrecioCosto;
+    // Obtener el precio vigente del material
+    dto.PrecioCostoUnitario = material.PrecioCosto;
 
-            // Calcular subtotal
-            dto.Subtotal = dto.Cantidad * dto.PrecioCostoUnitario;
+    // Calcular subtotal
+    dto.Subtotal = dto.Cantidad * material.PrecioCosto;
 
-            // Guardar composición
-            _context.MaterialProductos.Add(dto);
+    _context.MaterialProductos.Add(dto);
 
-            await _context.SaveChangesAsync();
+    await _context.SaveChangesAsync();
 
-            // Actualizar costo del producto
-            await ActualizarCostoProducto(dto.ProductoID);
+    await ActualizarCostoProducto(dto.ProductoID);
 
-            return Ok(dto);
-        }
+    return Ok(dto);
+}
 
         // DELETE
         [HttpDelete("{id}")]
@@ -93,21 +91,22 @@ namespace APIMateriales2026Rista.Controllers
         }
 
         // CALCULAR COSTO TOTAL
-        private async Task ActualizarCostoProducto(int productoId)
-        {
-            decimal total = await _context.MaterialProductos
-                .Where(x => x.ProductoID == productoId)
-                .SumAsync(x => x.Subtotal);
+      private async Task ActualizarCostoProducto(int productoId)
+{
+    var producto = await _context.Productos
+        .FindAsync(productoId);
 
-            var producto = await _context.Productos
-                .FindAsync(productoId);
+    if (producto == null)
+        return;
 
-            if (producto == null)
-                return;
+    decimal total = await _context.MaterialProductos
+        .Where(x => x.ProductoID == productoId)
+        .Select(x => (decimal?)x.Subtotal)
+        .SumAsync() ?? 0;
 
-            producto.CostoTotal = total;
+    producto.CostoTotal = total;
 
-            await _context.SaveChangesAsync();
-        }
+    await _context.SaveChangesAsync();
+}
     }
 }

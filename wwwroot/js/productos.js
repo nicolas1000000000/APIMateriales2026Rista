@@ -11,9 +11,7 @@ function ObtenerProductos() {
 
             MostrarProductos(data);
         })
-        .catch(error =>
-            console.log("Error:", error)
-        );
+        .catch(error => console.log("Error:", error));
 }
 
 function MostrarProductos(data) {
@@ -177,69 +175,15 @@ function AgregarMaterial() {
             ObtenerProductos();
         })
         .catch(error => {
-            console.error("Error:", error);
+             console.error("Error:", error);
             alert("Ocurrió un error al guardar.");
         });
 }
 
 
-// function CargarComposicion(){
-
-// fetch(`http://localhost:5002/api/MaterialProducto/Producto/${productoSeleccionado}`)
-
-// .then(response => {
-
-//     console.log("Estado API:", response.status);
-
-//     return response.text();
-
-// })
-
-// .then(texto => {
-
-//     console.log("Respuesta API:", texto);
-
-//     let data = JSON.parse(texto);
-
-
-//     $("#tbodyMateriales").empty();
-
-//     let total = 0;
-
-
-//     data.forEach(x=>{
-
-//         total += x.subtotal;
-
-
-//         $("#tbodyMateriales").append(`
-
-//         <tr>
-
-//             <td>${x.material}</td>
-//             <td>${x.cantidad}</td>
-//             <td>${x.precioCostoUnitario}</td>
-//             <td>${x.subtotal}</td>
-
-//         </tr>
-
-//         `);
-
-//     });
-
-
-//     $("#lblCostoTotal").text(total);
-
-
-// });
-
-// }
-
 function CargarComposicion() {
 
-    let productoID = parseInt(
-        document.getElementById("ProductoIDComposicion").value
-    );
+    let productoID = parseInt(document.getElementById("ProductoIDComposicion").value);
 
     fetch(`http://localhost:5002/api/MaterialProducto/Producto/${productoID}`)
         .then(response => {
@@ -263,13 +207,12 @@ function CargarComposicion() {
                 $("#tbodyMateriales").append(`
                     <tr>
                         <td>${x.material}</td>
-        <td class = "text-center">${Number(x.cantidad).toFixed(2)}</td>
+        <td class = "text-center">${Number(x.cantidad)}</td>
         <td class = "text-center">$ ${Number(x.precioCostoUnitario).toFixed(2)}</td>
         <td class = "text-center">$ ${Number(x.subtotal).toFixed(2)}</td>
 
                         <td>
-                            <button 
-                                class="btn btn-danger"
+                            <button class="btn btn-danger"
                                 onclick="EliminarMaterial(${x.materialProductoID})">
                                 Eliminar
                             </button>
@@ -280,9 +223,7 @@ function CargarComposicion() {
 
             $("#lblCostoTotal").text( "$" + Number(total).toFixed(2));
         })
-        .catch(error => {
-            console.error("Error al cargar composición:", error);
-        });
+        .catch(error => { console.error("Error al cargar composición:", error); });
 }
 
 
@@ -293,10 +234,7 @@ function CrearProducto() {
     if (descripcion == "" || descripcion == null) {
         return mensajesError('#error', null, "Por favor ingrese una descripcion");
     }
-    let producto = {
-        descripcion: document.getElementById("DescripcionProducto").value,
-    
-    };
+    let producto = { descripcion: document.getElementById("DescripcionProducto").value,};
 
     fetch('http://localhost:5002/api/Productos',
         {
@@ -324,7 +262,7 @@ function CrearProducto() {
                 mensajesError('#error', data);
             }
         })
-        .catch(error => console.log("Hubo un error al guardar el nuevo , verifique el error", error))
+        .catch(error => console.log("Hubo un error al guardar el nuevo producto, verifique el error", error))
 
 }
 
@@ -347,14 +285,7 @@ function EliminarSi(id) {
 }
 
 
-// function EliminarMaterial(id){
-//     fetch(`http://localhost:5002/api/MaterialProducto/${id}`,{
-//         method:"DELETE"
-//     })
-//     .then(()=>{
-//         CargarComposicion();
-//     });
-// }
+
 
 function EliminarMaterial(id) {
 
@@ -372,8 +303,8 @@ function EliminarMaterial(id) {
             CargarComposicion();
             ObtenerProductos();
         })
-        .catch(error => {
-            console.error("Error al eliminar:", error);
+        .catch(error => { console.error("Error al eliminar:", error);
+
         });
 }
 
@@ -400,28 +331,11 @@ function BuscarProductoId(id) {
 }
 
 
-// function BuscarProductoId (id) {
-//     fetch (`http://localhost:5002/api/Productos/${id}`,{
-//         method : "GET"
-//     })
-//     .then (response => response.json())
-//     .then (data => {
-//         document.getElementById("IdProducto").value = data.productoID;
-//         document.getElementById("DescripcionProductoEditar").value = data.descripcion;
 
-//          setTimeout(() => {
-//                 document.getElementById("MaterialIDEditar").value = data.MaterialID;
-//             }, 100);
-
-//         $('#modalEditarProductos').modal('show');
-//     })
-//     .catch (error => console.error("No se puedo acceder a la api, verifique el error", error));
-// }
 
 function EditarProducto() {
 
-    let idProducto =
-        parseInt(document.getElementById("IdProducto").value);
+    let idProducto = parseInt(document.getElementById("IdProducto").value);
 
     let costoTotal = parseFloat(document.getElementById("PrecioCostoEditar").value);
 
@@ -429,9 +343,7 @@ function EditarProducto() {
 
         let idProducto = parseInt(document.getElementById("IdProducto").value);
 
-        let porcentajeGanancia = parseFloat(
-            document.getElementById("PorcentajeGananciaEditar").value
-        );
+        let porcentajeGanancia = parseFloat(document.getElementById("PorcentajeGananciaEditar").value);
 
         // VALIDAR PORCENTAJE
         if (isNaN(porcentajeGanancia) ||  porcentajeGanancia < 0 || porcentajeGanancia > 100)
@@ -446,13 +358,9 @@ let precioVenta = parseFloat(document.getElementById("PrecioVentaEditar").value)
 
             productoID: idProducto,
 
-            descripcion:
-                document.getElementById("DescripcionProductoEditar").value,
+            descripcion: document.getElementById("DescripcionProductoEditar").value,
 
-            costoTotal:
-                parseFloat(
-                    document.getElementById("PrecioCostoEditar").value
-                ),
+            costoTotal: parseFloat(document.getElementById("PrecioCostoEditar").value),
 
             porcentajeGanancia: porcentajeGanancia,
 
@@ -494,23 +402,16 @@ let precioVenta = parseFloat(document.getElementById("PrecioVentaEditar").value)
     }
 
     let porcentajeGanancia =
-        parseFloat(
-            document.getElementById("PorcentajeGananciaEditar").value
-        );
-
-
+        parseFloat(document.getElementById("PorcentajeGananciaEditar").value);
 
     let precioVenta =
-        parseFloat(
-            document.getElementById("PrecioVentaEditar").value
-        );
+        parseFloat(document.getElementById("PrecioVentaEditar").value);
 
     let editarProducto = {
 
         productoID: idProducto,
 
-        descripcion:
-            document.getElementById("DescripcionProductoEditar").value,
+        descripcion: document.getElementById("DescripcionProductoEditar").value,
 
         costoTotal: costoTotal,
 
@@ -555,28 +456,21 @@ let precioVenta = parseFloat(document.getElementById("PrecioVentaEditar").value)
 
 function CalcularPrecioVenta() {
 
-    let costo = parseFloat(
-        document.getElementById("PrecioCostoEditar").value
-    );
+    let costo = parseFloat(document.getElementById("PrecioCostoEditar").value);
 
-    let porcentaje = parseFloat(
-        document.getElementById("PorcentajeGananciaEditar").value
-    );
+    let porcentaje = parseFloat(document.getElementById("PorcentajeGananciaEditar").value);
 
-    if (isNaN(costo)) {
-        costo = 0;
-    }
+    if (isNaN(costo)) 
+        {costo = 0;}
 
-    if (isNaN(porcentaje)) {
-        porcentaje = 0;
-    }
+    if (isNaN(porcentaje)) 
+        {porcentaje = 0;}
 
     let ganancia = costo * porcentaje / 100;
 
     let precioVenta = costo + ganancia;
 
-    document.getElementById("PrecioVentaEditar").value =
-        precioVenta.toFixed(2);
+    document.getElementById("PrecioVentaEditar").value = precioVenta.toFixed(2);
 }
 
 function GenerarPDF() {

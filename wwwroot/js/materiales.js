@@ -27,110 +27,7 @@ function MostrarMateriales(data) {
     });
 }
 
-// function CargarRubros() {
-//     fetch("http://localhost:5002/api/Rubros")
-//         .then(r => r.json())
-//         .then(data => {
-//             const combo = document.getElementById("RubroID");
-//             combo.innerHTML = "";
 
-//             data.forEach(rubro => {
-//                 combo.innerHTML += `
-//                     <option value="${rubro.rubroID}">
-//                         ${rubro.descripcion}
-//                     </option>`;
-//             });
-//         });
-// }
-
-// function CargarRubrosEditar() {
-//     fetch("http://localhost:5002/api/Rubros")
-//         .then(response => response.json())
-//         .then(data => {
-//             const combo = document.getElementById("RubroIDEditar");
-//             combo.innerHTML = "";
-
-//             data.forEach(rubro => {
-//                 combo.innerHTML += `
-//                     <option value="${rubro.rubroID}">
-//                         ${rubro.descripcion}
-//                     </option>`;
-//             });
-//         });
-// }
-
-
-
-// function CrearMaterial() {
-
-//     let descripcion = document.getElementById("DescripcionMaterial").value;
-//     let precioCosto = document.getElementById("PrecioCosto").value;
-  
-
-//     console.log("Descripcion:", descripcion);
-//     console.log("Precio:", precioCosto);
-    
-
-//     if (descripcion.trim() === "") {
-//         alert("Debe ingresar una descripción");
-//         return;
-//     }
-
-//     if (precioCosto === "") {
-//         alert("Debe ingresar un precio");
-//         return;
-//     }
-
-//     // if (rubroID === "") {
-//     //     alert("Debe seleccionar un rubro");
-//     //     return;
-//     // }
-
-//     let material = {
-//         descripcion: descripcion,
-//         precioCosto: parseFloat(precioCosto),
-//         // rubroID: parseInt(rubroID)
-//     };
-
-//     console.log("OBJETO QUE SE ENVÍA:", material);
-
-//     fetch("http://localhost:5002/api/Materiales", {
-//         method: "POST",
-//         headers: {
-//             "Content-Type": "application/json"
-//         },
-//         body: JSON.stringify(material)
-//     })
-//     .then(async response => {
-
-//         console.log("STATUS:", response.status);
-
-//         let texto = await response.text();
-
-//         console.log("RESPUESTA API:", texto);
-
-//         if (!response.ok) {
-//             alert("ERROR AL CREAR MATERIAL:\n" + texto);
-//             return;
-//         }
-
-//         alert("Material creado correctamente");
-
-//         document.getElementById("DescripcionMaterial").value = "";
-//         document.getElementById("PrecioCosto").value = "";
-//         // document.getElementById("RubroID").value = "";
-
-//         ObtenerMateriales();
-
-//     })
-//     .catch(error => {
-
-//         console.error("ERROR FETCH:", error);
-
-//         alert("No se pudo conectar con la API");
-
-//     });
-// }
 
 function CrearMaterial() {
 
@@ -170,6 +67,7 @@ function CrearMaterial() {
 
         let data = await response.json();
 
+        
         console.log("Material creado:", data);
 
         document.getElementById("DescripcionMaterial").value = "";
@@ -219,16 +117,16 @@ function EliminarMaterial(id) {
     });
 }
 
-function EliminarSi(id){
-    fetch (`http://localhost:5002/api/Materiales/${id}`,
-        {
-            method : "DELETE"
-        })
-        .then (() => {
-            ObtenerMateriales();
-        })
-        .catch (error => console.error("No se pudo acceder a la api, verifique el error ", error))
-}
+// function EliminarSi(id){
+//     fetch (`http://localhost:5002/api/Materiales/${id}`,
+//         {
+//             method : "DELETE"
+//         })
+//         .then (() => {
+//             ObtenerMateriales();
+//         })
+//         .catch (error => console.error("No se pudo acceder a la api, verifique el error ", error))
+// }
 
 function BuscarMaterialId (id) {
     fetch (`http://localhost:5002/api/Materiales/${id}`,{

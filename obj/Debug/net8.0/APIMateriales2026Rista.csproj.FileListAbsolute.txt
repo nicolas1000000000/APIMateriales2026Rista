@@ -241,11 +241,6 @@ C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\APIMateriales
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\APIMateriales2026Rista.sourcelink.json
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets.development.json
-C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets\msbuild.APIMateriales2026Rista.Microsoft.AspNetCore.StaticWebAssets.props
-C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets\msbuild.build.APIMateriales2026Rista.props
-C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.APIMateriales2026Rista.props
-C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.APIMateriales2026Rista.props
-C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets.pack.json
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\scopedcss\bundle\APIMateriales2026Rista.styles.css
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\APIMater.F6AA15D3.Up2Date
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\APIMateriales2026Rista.dll
@@ -253,3 +248,11 @@ C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\refint\APIMat
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\APIMateriales2026Rista.pdb
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\APIMateriales2026Rista.genruntimeconfig.cache
 C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\ref\APIMateriales2026Rista.dll
+C:\Users\Rodrigo\Documents\APIMateriales2026Rista\bin\Debug\net8.0\APIMateriales2026Rista.staticwebassets.endpoints.json
+C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\Rodrigo\Documents\APIMateriales2026Rista\obj\Debug\net8.0\swae.build.ex.cache

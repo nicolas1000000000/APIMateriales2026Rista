@@ -41,11 +41,7 @@ function CrearRubro (){
     if(descripcion == "" || descripcion == null){
         return mensajesError('#error', null, "Por favor ingrese una descripcion");
     }
- let rubro = {
-    descripcion : document.getElementById("DescripcionRubro").value,
-
-
- };
+ let rubro = { descripcion : document.getElementById("DescripcionRubro").value, };
 
  fetch('http://localhost:5002/api/Rubros',
     {

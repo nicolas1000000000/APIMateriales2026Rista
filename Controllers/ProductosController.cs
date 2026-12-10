@@ -72,34 +72,32 @@ public async Task<ActionResult> GetProducto(int id)
 
         // PUT: api/Productos/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
- [HttpPut("{id}")]
+ // PUT: api/Productos/5
+[HttpPut("{id}")]
 public async Task<IActionResult> PutProducto(int id, Producto producto)
 {
     if (id != producto.ProductoID)
     {
-        return BadRequest();
+        return BadRequest("El ID del producto no coincide.");
     }
 
-        if (producto.PorcentajeGanancia < 0 || producto.PorcentajeGanancia > 100)
+    if (producto.PorcentajeGanancia < 0 || producto.PorcentajeGanancia > 100)
     {
         return BadRequest("El porcentaje de ganancia debe estar entre 0 y 100.");
     }
 
-    _context.Entry(producto).State = EntityState.Modified;
+    var productoExistente = await _context.Productos.FindAsync(id);
 
-    try
+    if (productoExistente == null)
     {
-        await _context.SaveChangesAsync();
+        return NotFound("Producto inexistente.");
     }
-    catch (DbUpdateConcurrencyException)
-    {
-        if (!ProductoExists(id))
-        {
-            return NotFound();
-        }
 
-        throw;
-    }
+    productoExistente.Descripcion = producto.Descripcion;
+    productoExistente.PorcentajeGanancia = producto.PorcentajeGanancia;
+    productoExistente.PrecioVenta = producto.PrecioVenta;
+
+    await _context.SaveChangesAsync();
 
     return NoContent();
 }
@@ -116,20 +114,26 @@ public async Task<IActionResult> PutProducto(int id, Producto producto)
            
         }
 
-public void RecalcularCostoProducto(int ProductoID)
-{
-   
-}
+
 
         // DELETE: api/Productos/5
-       [HttpDelete("{id}")]
+      // DELETE: api/Productos/5
+[HttpDelete("{id}")]
 public async Task<IActionResult> DeleteProducto(int id)
 {
     var producto = await _context.Productos.FindAsync(id);
 
     if (producto == null)
     {
-        return NotFound();
+        return NotFound("Producto inexistente.");
+    }
+
+    var tieneOrdenes = await _context.OrdenesProduccion
+        .AnyAsync(o => o.ProductoID == id);
+
+    if (tieneOrdenes)
+    {
+        return Conflict("No se puede eliminar el producto porque tiene órdenes de producción asociadas.");
     }
 
     _context.Productos.Remove(producto);
@@ -137,12 +141,6 @@ public async Task<IActionResult> DeleteProducto(int id)
     await _context.SaveChangesAsync();
 
     return NoContent();
-}
-
-
-private bool ProductoExists(int id)
-{
-    return _context.Productos.Any(e => e.ProductoID == id);
 }
 
 }
